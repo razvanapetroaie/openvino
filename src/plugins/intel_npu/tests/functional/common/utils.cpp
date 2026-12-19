@@ -123,7 +123,7 @@ std::tuple<ov::Tensor, ov::Tensor, ov::Tensor, ov::Tensor, ov::Tensor, ov::Tenso
         {SectionTypeCode::BATCH_SIZE, BatchSizeSection::decode},
         {SectionTypeCode::ELF_MAIN_SCHEDULE, ELFMainScheduleSection::decode},
         {SectionTypeCode::DYNAMIC_SCHEDULE, DynamicScheduleSection::decode}};
-    const auto [registry, runtimeRequirements] = hsm::read_from(reader.value(), sectionReaders, {}, {});
+    HSMSectionsRegistry registry = hsm::read_from(reader.value(), sectionReaders, {}, {}).registry;
     OPENVINO_ASSERT(registry.has_section_of_type(SectionTypeCode::ELF_MAIN_SCHEDULE) ||
                     registry.has_section_of_type(SectionTypeCode::DYNAMIC_SCHEDULE));
 
