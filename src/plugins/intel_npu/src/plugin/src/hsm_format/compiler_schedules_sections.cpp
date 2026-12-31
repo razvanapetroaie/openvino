@@ -169,14 +169,14 @@ std::optional<std::shared_ptr<ISection>> ELFMainScheduleSection::decode(const ov
 std::optional<std::string> ELFMainScheduleSection::get_individual_runtime_requirements() const {
     std::optional<std::string> requirements;
     std::visit(ov::util::VariantVisitor{
-                   [&](std::shared_ptr<IGraph> graph) {
+                   [&](const std::shared_ptr<IGraph>& graph) {
                        requirements = graph->get_compatibility_descriptor();
                        requirements = requirements.has_value() ? std::make_optional(compat::LIST_START_DELIMITER +
                                                                                     std::string(requirements.value()) +
                                                                                     compat::LIST_END_DELIMITER)
                                                                : std::nullopt;
                    },
-                   [&](std::pair<ov::Tensor, std::optional<std::string>> schedule_and_requirements) {
+                   [&](const std::pair<ov::Tensor, std::optional<std::string>>& schedule_and_requirements) {
                        requirements = schedule_and_requirements.second;
                    }},
                m_graph_or_schedule);
