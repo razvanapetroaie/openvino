@@ -36,7 +36,7 @@ target_include_directories(${TARGET_NAME}
     $<TARGET_PROPERTY:LevelZero::NPUExt,INTERFACE_INCLUDE_DIRECTORIES>
     $<BUILD_INTERFACE:${NPU_UTILS_SOURCE_DIR}/include>)
 
-target_link_libraries(${TARGET_NAME} PUBLIC openvino::runtime::dev openvino::zero_loader openvino::npu_al openvino::npu_logger_utils)
+target_link_libraries(${TARGET_NAME} PUBLIC openvino::runtime::dev openvino::zero_loader openvino::npu_al openvino::npu_logger_utils openvino::npu_common_utils)
 
 #
 # targets install

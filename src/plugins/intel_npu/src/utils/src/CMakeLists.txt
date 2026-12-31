@@ -3,6 +3,7 @@
 #
 
 add_subdirectory(logger)
+add_subdirectory(common_utils)
 
 if(ENABLE_NPU_PLUGIN_ENGINE)
     add_subdirectory(vcl)
